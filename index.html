@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testimonial Slide</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        padding-top: 50px;
+        font-family: sans-serif;
+      }
+
+      h1 {
+        text-align: center;
+        padding-bottom: 40px;
+      }
+
+      .container {
+        position: relative;
+        width: 400px;
+        display: block;
+        margin: 0 auto;
+        background-color: #1f69ff;
+        box-shadow: 0 0 5px #333;
+        padding: 50px 10px 10px;
+        border-radius: 4px;
+      }
+
+      img {
+        position: absolute;
+        top: -30px;
+        right: 160px;
+        width: 75px;
+        height: 75px;
+        display: block;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 50%;
+        margin: 0 auto;
+        box-shadow: 0 0 5px #333;
+      }
+
+      .review {
+        width: 100%;
+        height: 150px;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 5px;
+        color: #eee;
+      }
+
+      .msg-review {
+        width: 100%;
+        height: 100px;
+        display: block;
+        font-size: 1.2rem;
+      }
+
+      .author-review {
+        padding-top: 10px;
+        padding-left: 10px;
+        font-size: 0.9rem;
+      }
+
+      .author {
+        font-size: 1.2rem;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Testimonial Slide</h1>
+    <div class="container">
+      <img class="profile-review" src="" />
+      <div class="review">
+        <p class="msg-review"></p>
+        <p class="author-review">by <span class="author"></span></p>
+      </div>
+    </div>
+
+    <script>
+      const myArrays = [
+        {
+          profile: "./1.jpeg",
+          message: "This website very very good",
+          author: "TonDev",
+          background: "#56e66e",
+        },
+        {
+          profile: "./2.jpg",
+          message: "Thank you for your food",
+          author: "Cristian",
+          background: "#366dec",
+        },
+        {
+          profile: "./3.jpg",
+          message: "I am very grateful to you",
+          author: "William",
+          background: "#44eebb",
+        },
+        {
+          profile: "./4.jpg",
+          message: "this is very very cool, thank you",
+          author: "Dody",
+          background: "#e363cc",
+        },
+      ];
+
+      const profileReview = document.querySelector(".profile-review");
+      const msgReview = document.querySelector(".msg-review");
+      const authorReview = document.querySelector(".author");
+      const backColor = document.querySelector(".container");
+
+      let currentIndex = 0;
+
+      profileReview.setAttribute("src", myArrays[currentIndex].profile);
+      msgReview.textContent = myArrays[currentIndex].message;
+      authorReview.textContent = myArrays[currentIndex].author;
+      backColor.style.backgroundColor = myArrays[currentIndex].background;
+
+      setInterval(() => {
+        if (currentIndex === myArrays.length) {
+          currentIndex = 0;
+        }
+        profileReview.setAttribute("src", myArrays[currentIndex].profile);
+        msgReview.textContent = myArrays[currentIndex].message;
+        authorReview.textContent = myArrays[currentIndex].author;
+        backColor.style.backgroundColor = myArrays[currentIndex].background;
+        currentIndex++;
+      }, 3000);
+    </script>
+  </body>
+</html>
